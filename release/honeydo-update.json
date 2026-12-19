@@ -1,22 +1,22 @@
 {
   "format": "HoneyDoPanelUpdate",
   "schema": 1,
-  "version": "2026.12.19-r34",
-  "notes": "Adds Setup & reset on CrowPanel, T5 and the browser app, with a repeatable first-use guide for Wi-Fi, time zone, house details, equipment, tasks and backups.\n\nRestart panel retains records, files, preferences and a valid clock. New owner keeps the house and opens connection setup. Start a new house requires a downloaded-backup confirmation, clears the previous house's managed records and files, and resumes safely after an interruption. Storage initialization remains a separate explicit confirmation.\n\nBoth physical panels now include Settings > Firmware update to check GitHub, review a compatible release, confirm installation and see progress. Browser updates remain available. Existing house records and backup formats are retained by this firmware update. Keep USB power connected until startup verification completes.",
+  "version": "2026.12.19-r35",
+  "notes": "Major panel screen changes now use a single page-clearing sequence instead of the longer blank-screen-then-image path. CrowPanel uses one existing global display activation; T5 uses one existing black/white clear cycle before drawing the next screen.\n\nCursor movement, list scrolling, inline editing, layout selection and firmware progress remain fast differential updates. Opening a different detail record or the enlarged phone QR counts as a screen change. Identical images do not trigger a wipe or leave one queued for the next button press.\n\nStartup, explicit cleanup, scheduled deeper cleanup and recovery retain their stronger refresh. Existing waveforms, pulse timing, touch protection, triangle references, records, settings and backup formats are unchanged.",
   "boards": {
     "crowpanel-579": {
       "file": "HoneyDoPanel-firmware.bin",
-      "bytes": 2569200,
-      "sha256": "9927cabacacaefc4cf90079a391299ef2a08ba51452b75ac9561026903e2d4e9",
-      "buildId": "2026.12.19-r34+71beb52bc46c",
+      "bytes": 2569472,
+      "sha256": "22c6ca9147e25d0efbecbb2d787507745ff92b3e58db2f5c914e0cb67195f96c",
+      "buildId": "2026.12.19-r35+06119ef772b0",
       "recordsSchema": 1,
       "completeBackupVersion": 1
     },
     "lilygo-t5-s3-v24": {
       "file": "HoneyDoPanel-T5-firmware.bin",
-      "bytes": 2603040,
-      "sha256": "a4c2a7f07fc3dbee9055eb0ddbc870f471cf288da374ff30d6a00b5dd57515c7",
-      "buildId": "2026.12.19-r34+71beb52bc46c.lilygo-t5-s3-v24",
+      "bytes": 2603296,
+      "sha256": "028dafdc26ff37153cf6d5ab3e03859fe43220204cbb2ef22973d7f4a33f62a8",
+      "buildId": "2026.12.19-r35+06119ef772b0.lilygo-t5-s3-v24",
       "recordsSchema": 1,
       "completeBackupVersion": 1
     }
