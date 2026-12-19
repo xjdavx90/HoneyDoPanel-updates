@@ -1,0 +1,3 @@
+9c53a30237c2b2befebfc6952b97bb63dc9f199115925b08c963121b779dbb6b  HoneyDoPanel-T5-firmware.bin
+43281795e8116a54b45a97383a5b3bf0fca9adb31f3047b164698d596bcfe254  HoneyDoPanel-firmware.bin
+6d722b1301a4db06dcafa73e80fc68526b537286055a1f6ad537b02621aa166d  honeydo-update.json

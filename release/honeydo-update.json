@@ -1,0 +1,24 @@
+{
+  "format": "HoneyDoPanelUpdate",
+  "schema": 1,
+  "version": "2026.12.19-r33",
+  "notes": "Honey Do panel 2026.12.19-r33\n\n- Prepare complete backups on the panel and download the verified ZIP later.\n- Close the phone app during preparation; progress and the latest saved backup are available when you return.\n- Retain the previous successful backup if preparation is cancelled, interrupted or fails.\n- Restore existing complete backup ZIPs without changing the household records format.\n- Support verified GitHub firmware updates for CrowPanel and LILYGO T5 S3 V2.4.\n- Verify restart and startup health after installation, with recovery to the previous working application if startup fails.\n- Preserve household records, settings, documents and photos during firmware updates.\n\nKeep USB power connected during firmware installation. The panel needs home Wi-Fi with internet access for GitHub updates. Complete backup files remain private on the panel and your download device.",
+  "boards": {
+    "crowpanel-579": {
+      "file": "HoneyDoPanel-firmware.bin",
+      "bytes": 2524720,
+      "sha256": "43281795e8116a54b45a97383a5b3bf0fca9adb31f3047b164698d596bcfe254",
+      "buildId": "2026.12.19-r33+9d10e068728a",
+      "recordsSchema": 1,
+      "completeBackupVersion": 1
+    },
+    "lilygo-t5-s3-v24": {
+      "file": "HoneyDoPanel-T5-firmware.bin",
+      "bytes": 2557216,
+      "sha256": "9c53a30237c2b2befebfc6952b97bb63dc9f199115925b08c963121b779dbb6b",
+      "buildId": "2026.12.19-r33+9d10e068728a.lilygo-t5-s3-v24",
+      "recordsSchema": 1,
+      "completeBackupVersion": 1
+    }
+  }
+}

@@ -1,0 +1,38 @@
+name: Publish verified firmware
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'release/**'
+      - '.github/workflows/publish.yml'
+      - '.github/scripts/publish.py'
+      - '.github/scripts/test_publish.py'
+
+permissions: {}
+concurrency:
+  group: stable-firmware-publication
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    if: github.repository == 'xjdavx90/HoneyDoPanel-updates' && github.ref == 'refs/heads/main' && !github.event.deleted
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    permissions:
+      contents: write
+    steps:
+      - name: Check out the immutable triggering commit
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+          fetch-depth: 1
+      - name: Test publication safeguards without network access
+        run: python3 .github/scripts/test_publish.py
+      - name: Verify exactly four release inputs
+        run: python3 .github/scripts/publish.py --verify-only
+      - name: Verify draft assets and publish stable release
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: python3 .github/scripts/publish.py
